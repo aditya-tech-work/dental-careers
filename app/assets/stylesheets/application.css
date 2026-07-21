@@ -105,7 +105,8 @@ main {
 }
 
 .lead em,
-.field > span {
+.field > span,
+.field label span {
   font-style: normal;
   color: var(--coral);
   font-size: 12px;

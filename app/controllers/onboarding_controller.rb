@@ -98,10 +98,10 @@ class OnboardingController < ApplicationController
         :professional_summary,
         preferred_regions: [], transport_types: [], employment_types: [],
         available_days: [],
-        candidate_skill_ids: [],
         educations_attributes: [ :id, :institution, :course, :city_country, :level, :start_date, :end_date, :_destroy ],
         work_experiences_attributes: [ :id, :job_title, :company_name, :responsibilities, :start_date, :end_date, :current_job, :_destroy ],
-        candidate_languages_attributes: [ :id, :language_id, :level, :_destroy ]
+        candidate_languages_attributes: [ :id, :language_id, :level, :_destroy ],
+        skill_ids: [],
     )
     permitted[:preferred_regions] = Array(permitted[:preferred_regions]).flat_map { |region| region.to_s.split(",") }.map(&:strip).reject(&:blank?)
     permitted
