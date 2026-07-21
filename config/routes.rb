@@ -28,6 +28,10 @@ Rails.application.routes.draw do
   resource :candidate_document, only: [] do
     member { get :download }
   end
+   
+  namespace :admin do
+    resources :candidate_profiles, only: [:index, :show]
+  end
 
   root to: redirect("/users/sign_in")
 end
