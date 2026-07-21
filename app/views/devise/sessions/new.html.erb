@@ -1,1 +1,21 @@
-<div class="onboarding-shell"><div class="brand"><span class="brand-mark">✦</span> Dental Careers</div><div class="profile-form"><div class="eyebrow">Welcome back</div><h1>Continue your application.</h1><%= form_with model: resource, as: resource_name, url: session_path(resource_name), data: { turbo: false } do |f| %><div class="field"><%= f.label :email %><%= f.email_field :email, autofocus: true, autocomplete: "email" %></div><div class="field" style="margin-top:16px"><%= f.label :password %><%= f.password_field :password, autocomplete: "current-password" %></div><%= f.submit "Sign in", class: "button submit-button" %><p class="section-note">New here? <%= link_to "Create an account", new_registration_path(resource_name) %></p><% end %></div></div>
+<div class="onboarding-shell">
+  <div class="brand"><span class="brand-mark">✦</span> Dental Careers</div>
+  <div class="profile-form">
+    <div class="eyebrow">Welcome back</div>
+    <h1>Continue your application.</h1>
+    <%= form_with model: resource, as: resource_name, url: session_path(resource_name), data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= f.label :email %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "current-password" %>
+      </div>
+      <%= f.submit "Sign in", class: "button submit-button" %>
+      <p class="section-note">
+        New here? <%= link_to "Create an account", new_registration_path(resource_name) %>
+      </p>
+    <% end %>
+  </div>
+</div>

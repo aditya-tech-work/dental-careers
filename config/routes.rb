@@ -19,7 +19,7 @@ Rails.application.routes.draw do
     root to: "onboarding#show", as: :candidate_root
   end
 
-  resource :onboarding, only: [:show], controller: "onboarding" do
+  resource :onboarding, only: [ :show ], controller: "onboarding" do
     member do
       patch :upload_cv
       patch :complete_profile
@@ -32,9 +32,9 @@ Rails.application.routes.draw do
   resources :candidate_documents, only: [] do
     member { get :download }
   end
-   
+
   namespace :admin do
-    resources :candidate_profiles, only: [:index, :show]
+    resources :candidate_profiles, only: [ :index, :show ]
   end
 
   root to: redirect("/users/sign_in")

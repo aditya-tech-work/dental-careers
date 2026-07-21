@@ -21,7 +21,7 @@ class CvStructuringService
         model: ENV.fetch("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
         max_tokens: 2_500,
         system: instructions,
-        messages: [{ role: "user", content: @raw_text.truncate(20_000) }]
+        messages: [ { role: "user", content: @raw_text.truncate(20_000) } ]
       }.to_json
       http.request(request)
     end

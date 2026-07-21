@@ -1,11 +1,11 @@
 class SeedOnboardingReferenceData < ActiveRecord::Migration[8.1]
   SKILLS = {
-    "general_dentist" => ["Endodontics", "Restorative dentistry", "Pediatric dentistry", "Surgery", "Aligners"],
-    "dental_hygienist" => ["Periodontology", "Prevention", "Scaling", "Patient education"],
-    "dental_assistant" => ["Chairside assistance", "Sterilization", "Orthodontics", "Prevention"],
-    "front_office_receptionist" => ["Planning", "Phone handling", "Invoicing", "Patient communication"],
-    "practice_manager" => ["Team management", "Scheduling", "HR", "Practice operations"],
-    "dental_technician" => ["Prosthetics", "CAD/CAM", "Crown and bridge work"]
+    "general_dentist" => [ "Endodontics", "Restorative dentistry", "Pediatric dentistry", "Surgery", "Aligners" ],
+    "dental_hygienist" => [ "Periodontology", "Prevention", "Scaling", "Patient education" ],
+    "dental_assistant" => [ "Chairside assistance", "Sterilization", "Orthodontics", "Prevention" ],
+    "front_office_receptionist" => [ "Planning", "Phone handling", "Invoicing", "Patient communication" ],
+    "practice_manager" => [ "Team management", "Scheduling", "HR", "Practice operations" ],
+    "dental_technician" => [ "Prosthetics", "CAD/CAM", "Crown and bridge work" ]
   }.freeze
 
   def up

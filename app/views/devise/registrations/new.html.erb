@@ -1,1 +1,26 @@
-<div class="onboarding-shell"><div class="brand"><span class="brand-mark">✦</span> Dental Careers</div><div class="profile-form"><div class="eyebrow">Create your account</div><h1>Start your next chapter.</h1><p class="lead">Create an account, then upload your CV or complete your profile manually.</p><%= form_with model: resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false } do |f| %><div class="field"><%= f.label :email %><%= f.email_field :email, autofocus: true, autocomplete: "email" %></div><div class="field" style="margin-top:16px"><%= f.label :password %><%= f.password_field :password, autocomplete: "new-password" %></div><div class="field" style="margin-top:16px"><%= f.label :password_confirmation %><%= f.password_field :password_confirmation, autocomplete: "new-password" %></div><%= f.submit "Create my account", class: "button submit-button" %><p class="section-note">Already have an account? <%= link_to "Sign in", new_session_path(resource_name) %></p><% end %></div></div>
+<div class="onboarding-shell">
+  <div class="brand"><span class="brand-mark">✦</span> Dental Careers</div>
+  <div class="profile-form">
+    <div class="eyebrow">Create your account</div>
+    <h1>Start your next chapter.</h1>
+    <p class="lead">Create an account, then upload your CV or complete your profile manually.</p>
+    <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= f.label :email %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "new-password" %>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <%= f.label :password_confirmation %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+      </div>
+      <%= f.submit "Create my account", class: "button submit-button" %>
+      <p class="section-note">
+        Already have an account? <%= link_to "Sign in", new_session_path(resource_name) %>
+      </p>
+    <% end %>
+  </div>
+</div>

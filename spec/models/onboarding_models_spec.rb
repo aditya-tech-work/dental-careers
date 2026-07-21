@@ -24,10 +24,10 @@ RSpec.describe "onboarding models" do
   end
 
   it "requires salary or percentage only for selected employment types" do
-    profile = build(:candidate_profile, employment_types: ["employed"], desired_gross_salary: nil)
+    profile = build(:candidate_profile, employment_types: [ "employed" ], desired_gross_salary: nil)
     profile.valid?
     expect(profile.errors[:desired_gross_salary]).to be_present
-    profile.employment_types = ["percentage_based"]
+    profile.employment_types = [ "percentage_based" ]
     profile.desired_percentage = nil
     profile.valid?
     expect(profile.errors[:desired_percentage]).to be_present
