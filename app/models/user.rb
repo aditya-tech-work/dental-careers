@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
@@ -8,7 +10,13 @@ class User < ApplicationRecord
 
   enum :role, { candidate: 0, recruiter: 1, admin: 2 }
 
+  scope :staff, -> { where(role: [ :recruiter, :admin ]) }
+
   after_create :build_candidate_profile_if_candidate
+
+  def staff?
+    recruiter? || admin?
+  end
 
   private
 

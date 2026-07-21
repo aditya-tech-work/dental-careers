@@ -4,18 +4,19 @@ module Admin
     before_action :require_staff
 
     def index
+      authorize CandidateProfile
       @profiles = CandidateProfile.completed.order(created_at: :desc)
     end
 
     def show
       @profile = CandidateProfile.find(params[:id])
-      authorize @profile.candidate_documents.first if @profile.candidate_documents.any?
+      authorize @profile
     end
 
     private
 
     def require_staff
-      redirect_to root_path, alert: "Not authorized" unless current_user.recruiter? || current_user.admin?
+      redirect_to root_path, alert: "Not authorized" unless current_user.staff?
     end
   end
 end

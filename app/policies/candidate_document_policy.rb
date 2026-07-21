@@ -14,6 +14,6 @@ class CandidateDocumentPolicy < ApplicationPolicy
   end
 
   def staff?
-    user.recruiter? || user.admin?
+    user&.staff?
   end
 end
