@@ -1,0 +1,13 @@
+<div class="record-grid" data-nested-form-target="record">
+  <%= form.hidden_field :_destroy %>
+  <%= field form, :course, "Study / course", required: true %>
+  <%= field form, :institution, "Institution" %>
+  <%= field form, :city_country, "City & country" %>
+  <div class="field">
+    <%= form.label :level %>
+    <%= form.select :level, Education.levels.keys.map { |v| [v.upcase, v] }, include_blank: "Select level" %>
+  </div>
+  <%= field form, :start_date, "Start date", type: :date %>
+  <%= field form, :end_date, "End date", type: :date %>
+  <button type="button" class="text-button" data-action="nested-form#remove">Remove education</button>
+</div>

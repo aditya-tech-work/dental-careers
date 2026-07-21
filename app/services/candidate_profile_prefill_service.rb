@@ -20,7 +20,10 @@ class CandidateProfilePrefillService
   def prefill_personal_details
     %i[first_name last_name email phone city country professional_summary years_experience].each do |field|
       value = @data[field]
-      @profile[field] = value if value.present? && @profile[field].blank?
+      next if value.blank?
+      next unless fillable?(field)
+
+      @profile[field] = value
     end
 
     if @data[:desired_job_function].present? && CandidateProfile::JOB_FUNCTIONS.include?(@data[:desired_job_function])
@@ -33,6 +36,13 @@ class CandidateProfilePrefillService
     end
 
     @profile.save!(validate: false) # step 1 must never block on incomplete data
+  end
+
+  def fillable?(field)
+    current = @profile[field]
+    return true if current.blank?
+    # Draft profiles default years_experience to 0, which is not a real CV value yet.
+    field == :years_experience && current.to_d.zero?
   end
 
   def prefill_languages

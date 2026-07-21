@@ -1,0 +1,5 @@
+<label class="consent">
+  <%= check_box_tag :consent, "1", profile.consent_given_at.present? %>
+  <span>I agree that my CV and profile information may be processed to create and improve my candidate profile.</span>
+</label>
+<%= form.submit "Save my candidate profile", class: "button submit-button" %>
