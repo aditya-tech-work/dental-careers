@@ -33,7 +33,7 @@ class CvTextExtractor
   private
 
   def download_to_tempfile(blob)
-    file = Tempfile.new(["cv", extension_for(blob.content_type)], binmode: true)
+    file = Tempfile.new([ "cv", extension_for(blob.content_type) ], binmode: true)
     blob.download { |chunk| file.write(chunk) }
     file.rewind
     file

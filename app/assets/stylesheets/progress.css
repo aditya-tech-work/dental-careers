@@ -1,2 +1,8 @@
-.progress a { color: #8a958d; text-decoration: none; }
-.progress a.active { color: #196b53; font-weight: 700; }
+.progress a {
+  color: #8a958d;
+  text-decoration: none;
+}
+.progress a.active {
+  color: #196b53;
+  font-weight: 700;
+}

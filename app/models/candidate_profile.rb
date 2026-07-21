@@ -52,15 +52,15 @@ class CandidateProfile < ApplicationRecord
 
   # in CandidateProfile, alongside existing constants
   def self.job_function_options
-    JOB_FUNCTIONS.map { |f| [f.titleize, f] }
+    JOB_FUNCTIONS.map { |f| [ f.titleize, f ] }
   end
 
   def self.employment_type_options
-    EMPLOYMENT_TYPES.map { |e| [e.titleize, e] }
+    EMPLOYMENT_TYPES.map { |e| [ e.titleize, e ] }
   end
 
   def self.transport_type_options
-    TRANSPORT_TYPES.map { |t| [t.titleize, t] }
+    TRANSPORT_TYPES.map { |t| [ t.titleize, t ] }
   end
 
   def big_relevant?
