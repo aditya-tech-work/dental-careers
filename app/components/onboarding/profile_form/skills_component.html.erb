@@ -3,9 +3,9 @@
   <p class="section-note">Choose skills relevant to your function.</p>
   <div class="skills">
     <%= hidden_field_tag "candidate_profile[skill_ids][]", "" %>
-    <% Skill.order(:function_group, :name).each do |skill| %>
+    <% skills.each do |skill| %>
       <label class="skill-option" data-conditional-fields-target="skill" data-skill-group="<%= skill.function_group %>">
-        <%= check_box_tag "candidate_profile[skill_ids][]", skill.id, profile.skill_ids.include?(skill.id) %>
+        <%= check_box_tag "candidate_profile[skill_ids][]", skill.id, selected?(skill) %>
         <%= skill.name %>
       </label>
     <% end %>

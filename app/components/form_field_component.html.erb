@@ -1,0 +1,6 @@
+<div class="field">
+  <%= form.label(attribute) do %>
+    <%= label %><% if required %><span> *</span><% end %>
+  <% end %>
+  <%= form.public_send(input_method, attribute, **options) %>
+</div>
