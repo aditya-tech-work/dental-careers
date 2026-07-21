@@ -12,4 +12,22 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  authenticated :user, ->(u) { u.candidate? } do
+    root to: "onboarding#show", as: :candidate_root
+  end
+
+  resource :onboarding, only: [:show], controller: "onboarding" do
+    member do
+      patch :upload_cv
+      patch :complete_profile
+      post :skip_parsing
+    end
+  end
+
+  resource :candidate_document, only: [] do
+    member { get :download }
+  end
+
+  root to: redirect("/users/sign_in")
 end
