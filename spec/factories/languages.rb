@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :language do
-    name { "MyString" }
+    sequence(:name) { |n| "Language #{n}" }
   end
 end

@@ -1,0 +1,15 @@
+<section class="form-card">
+  <h2>Availability</h2>
+  <div class="field-grid">
+    <div class="field full">
+      <label>Available working days <span>*</span></label>
+      <div class="choice-row">
+        <%= form.collection_check_boxes :available_days, CandidateProfile::WORKING_DAYS, :to_s, ->(v) { v.titleize } do |b| %>
+          <label><%= b.check_box %> <%= b.text %></label>
+        <% end %>
+      </div>
+    </div>
+    <%= field form, :available_from, "Available from", type: :date, required: true %>
+    <%= field form, :notice_period, "Notice period" %>
+  </div>
+</section>

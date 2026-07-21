@@ -1,0 +1,42 @@
+<section class="form-card">
+  <h2>What are you looking for?</h2>
+  <div class="field-grid">
+    <div class="field">
+      <%= form.label :desired_job_function do %>
+        Desired job function <span>*</span>
+      <% end %>
+      <%= form.select :desired_job_function,
+                   CandidateProfile.job_function_options,
+                   { include_blank: "Choose a function" },
+                   data: {
+                     conditional_fields_target: "jobFunction",
+                     action: "change->conditional-fields#toggleFunction"
+                   } %>
+    </div>
+    <%= field form, :max_travel_time, "Maximum travel time (minutes)", type: :number, required: true %>
+    <div class="field full">
+      <label>Preferred regions <span>*</span></label>
+      <%= form.text_field :preferred_regions,
+                       value: form.object.preferred_regions.join(", "),
+                       name: "candidate_profile[preferred_regions][]",
+                       placeholder: "e.g. Amsterdam, Utrecht" %>
+      <small>Separate regions with commas.</small>
+    </div>
+    <div class="field full">
+      <label>Transport type</label>
+      <div class="choice-row">
+        <%= form.collection_check_boxes :transport_types, CandidateProfile.transport_type_options, :last, :first do |b| %>
+          <label><%= b.check_box %> <%= b.text %></label>
+        <% end %>
+      </div>
+    </div>
+    <div class="field full">
+      <label>Search status <span>*</span></label>
+      <div class="choice-row">
+        <%= form.collection_radio_buttons :search_status, CandidateProfile.search_statuses.keys, :to_s, ->(v) { v.titleize } do |b| %>
+          <label><%= b.radio_button %> <%= b.text %></label>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

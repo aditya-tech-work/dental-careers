@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :skill do
-    name { "MyString" }
-    function_group { "MyString" }
+    sequence(:name) { |n| "Skill #{n}" }
+    function_group { "general_dentist" }
   end
 end

@@ -1,0 +1,11 @@
+<section class="form-card">
+  <h2>Personal details</h2>
+  <div class="field-grid">
+    <%= field form, :first_name, "First name", required: true %>
+    <%= field form, :last_name, "Last name", required: true %>
+    <%= field form, :email, "Email address", type: :email, required: true %>
+    <%= field form, :phone, "Phone number", type: :tel, required: true %>
+    <%= field form, :city, "City / residence", required: true %>
+    <%= field form, :country, "Country" %>
+  </div>
+</section>

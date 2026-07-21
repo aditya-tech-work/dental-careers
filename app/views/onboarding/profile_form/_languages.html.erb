@@ -1,0 +1,15 @@
+<section class="form-card" data-controller="nested-form">
+  <h2>Languages</h2>
+  <p class="section-note">Add the languages you can use professionally.</p>
+  <div data-nested-form-target="container">
+    <%= form.fields_for :candidate_languages do |lf| %>
+      <%= render "onboarding/profile_form/language_fields", form: lf %>
+    <% end %>
+  </div>
+  <template data-nested-form-target="template">
+    <%= form.fields_for :candidate_languages, CandidateLanguage.new, child_index: "NEW_RECORD" do |lf| %>
+      <%= render "onboarding/profile_form/language_fields", form: lf %>
+    <% end %>
+  </template>
+  <button type="button" class="text-button" data-action="nested-form#add">+ Add language</button>
+</section>
