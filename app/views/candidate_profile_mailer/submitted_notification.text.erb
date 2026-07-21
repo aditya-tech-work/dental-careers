@@ -1,3 +1,3 @@
-CandidateProfile#submitted_notification
+A new candidate profile was submitted.
 
-<%= @greeting %>, find me in app/views/candidate_profile_mailer/submitted_notification.text.erb
+<%= @profile.first_name %> <%= @profile.last_name %> — <%= @profile.desired_job_function&.titleize %>

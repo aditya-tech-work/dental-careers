@@ -4,7 +4,7 @@ module Admin
     before_action :require_staff
 
     def index
-      @pagy, @profiles = pagy(CandidateProfile.where(onboarding_step: :completed).order(created_at: :desc))
+      @profiles = CandidateProfile.completed.order(created_at: :desc)
     end
 
     def show

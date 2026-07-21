@@ -4,7 +4,6 @@ class CandidateLanguage < ApplicationRecord
 
   enum :source, { manual: 0, cv_extracted: 1 }, prefix: true
 
-  # level is free text like "B2", "fluent", "native" per PRD — not a fixed enum,
-  # since CVs express this inconsistently and we don't want to lose data
-  validates :level, presence: true
+  # Level is optional: candidates may know a language without having a CEFR
+  # level or a consistent label for it.
 end

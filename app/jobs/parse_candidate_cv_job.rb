@@ -1,8 +1,6 @@
 # app/jobs/parse_candidate_cv_job.rb
 class ParseCandidateCvJob < ApplicationJob
   queue_as :default
-  retry_on Faraday::TimeoutError, wait: 5.seconds, attempts: 2
-
   def perform(candidate_document_id)
     document = CandidateDocument.find(candidate_document_id)
     document.update!(parsing_status: :processing)
@@ -24,7 +22,6 @@ class ParseCandidateCvJob < ApplicationJob
     Rails.logger.error("[ParseCandidateCvJob] unexpected error: #{e.class} #{e.message}")
     document&.update!(parsing_status: :failed)
     broadcast_status(document)
-    raise # let Solid Queue log/retry unexpected errors; the known ones above are not retried
   end
 
   private

@@ -1,0 +1,6 @@
+<% if document.errors.any? %>
+  <div class="form-errors" role="alert">
+    <strong>Your CV could not be uploaded.</strong>
+    <%= document.errors.full_messages.to_sentence %>
+  </div>
+<% end %>

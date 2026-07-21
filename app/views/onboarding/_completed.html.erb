@@ -1,0 +1,8 @@
+<div class="completion-card">
+  <div class="completion-mark">✓</div>
+  <div class="eyebrow">Profile submitted</div>
+  <h1>You’re all set, <%= @profile.first_name %>.</h1>
+  <p class="lead">Your candidate profile has been saved and shared with the recruitment team.</p>
+  <dl class="profile-summary"><div><dt>Job function</dt><dd><%= @profile.desired_job_function.humanize %></dd></div><div><dt>Location</dt><dd><%= [@profile.city, @profile.country].compact_blank.join(", ") %></dd></div><div><dt>Availability</dt><dd>From <%= @profile.available_from&.to_fs(:long) %></dd></div></dl>
+  <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "button" %>
+</div>

@@ -30,20 +30,25 @@ class CandidateProfile < ApplicationRecord
 
   WORKING_DAYS = %w[monday tuesday wednesday thursday friday saturday sunday].freeze
 
-  validates :first_name, :last_name, :city, :years_experience, presence: true
-  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :phone, presence: true
-  validates :desired_job_function, inclusion: { in: JOB_FUNCTIONS }, allow_blank: true
+  validates :first_name, :last_name, :city, :years_experience, presence: true, on: :complete_profile
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :complete_profile
+  validates :phone, presence: true, on: :complete_profile
+  validates :desired_job_function, inclusion: { in: JOB_FUNCTIONS }, on: :complete_profile
+  validates :max_travel_time, presence: true, on: :complete_profile
+  validates :employment_types, presence: true, on: :complete_profile
+  validates :available_from, presence: true, on: :complete_profile
+  validates :search_status, presence: true, on: :complete_profile
   validates :max_travel_time, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :desired_percentage, numericality: { in: 0..100 }, allow_nil: true
-  validates :years_experience, numericality: { greater_than_or_equal_to: 0 }
-  validates :big_number, presence: true, if: -> { big_status == "big_registered" }
+  validates :years_experience, numericality: { greater_than_or_equal_to: 0 }, on: :complete_profile
+  validates :big_number, presence: true, if: -> { big_status == "big_registered" }, on: :complete_profile
 
   validate :phone_format_valid
   validate :salary_or_percentage_required_when_relevant
   validate :preferred_regions_present, on: :complete_profile
-  validate :working_days_present, on: :complete_profile
   validate :available_days_present, on: :complete_profile
+  validate :languages_present, on: :complete_profile
+  validates :consent_given_at, presence: true, on: :complete_profile
 
   # in CandidateProfile, alongside existing constants
   def self.job_function_options
@@ -74,8 +79,12 @@ class CandidateProfile < ApplicationRecord
 
   def phone_format_valid
     return if phone.blank?
-    parsed = Phonelib.parse(phone)
-    errors.add(:phone, "is not a valid phone number") unless parsed.valid?
+    # Accept common Dutch and international formatting without relying on an
+    # optional phone-parsing gem. Require 8–15 digits; spaces, dots, brackets,
+    # hyphens and one leading + are allowed.
+    normalized = phone.to_s.gsub(/[\s().-]/, "")
+    valid = normalized.match?(/\A\+?\d{8,15}\z/)
+    errors.add(:phone, "must be a valid Dutch or international phone number") unless valid
   end
 
   def salary_or_percentage_required_when_relevant
@@ -87,12 +96,11 @@ class CandidateProfile < ApplicationRecord
     errors.add(:preferred_regions, "must have at least one") if Array(preferred_regions).empty?
   end
 
-  def working_days_present
-    # availability is on a separate concern below if you split it out later;
-    # kept here if you added available_days as a column
-  end
-
   def available_days_present
     errors.add(:available_days, "must have at least one") if Array(available_days).empty?
+  end
+
+  def languages_present
+    errors.add(:candidate_languages, "must include at least one language") if candidate_languages.reject(&:marked_for_destruction?).empty?
   end
 end
