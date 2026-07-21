@@ -1,29 +1,38 @@
-<%= # app/views/onboarding/_profile_form.html.erb %>
-<%= simple_form_for @profile, url: complete_profile_onboarding_path, method: :patch,
-      html: { data: { controller: "conditional-fields" } } do |f| %>
+<%= form_with model: @profile, url: complete_profile_onboarding_path, method: :patch, class: "profile-form", data: { controller: "conditional-fields" } do |f| %>
+  <% if @profile.errors.any? %><div class="form-errors"><strong>Please review the highlighted fields.</strong><%= @profile.errors.full_messages.to_sentence %></div><% end %>
+  <div class="form-intro"><div class="eyebrow">Review & complete</div><h1>Make your profile stand out.</h1><p class="lead">Fields with <em>Required</em> need your attention. You can edit everything extracted from your CV.</p></div>
 
-  <%= render "sections/personal_details", f: f %>
-  <%= render "sections/job_preferences", f: f %>
-  <%= render "sections/employment", f: f %>
+  <section class="form-card"><h2>Personal details</h2><div class="field-grid">
+    <%= field f, :first_name, "First name", required: true %><%= field f, :last_name, "Last name", required: true %>
+    <%= field f, :email, "Email address", type: :email, required: true %><%= field f, :phone, "Phone number", type: :tel, required: true %>
+    <%= field f, :city, "City / residence", required: true %><%= field f, :country, "Country" %>
+  </div></section>
 
-  <%= f.simple_fields_for :educations do |ef| %>
-    <%= render "sections/education_fields", f: ef %>
-  <% end %>
-  <%= link_to_add_association "Add education", f, :educations, class: "text-blue-600 underline text-sm" %>
+  <section class="form-card"><h2>What are you looking for?</h2><div class="field-grid">
+    <div class="field"><%= f.label :desired_job_function, "Desired job function" %><span>Required</span><%= f.select :desired_job_function, CandidateProfile.job_function_options, { include_blank: "Choose a function" }, data: { conditional_fields_target: "jobFunction", action: "change->conditional-fields#toggleFunction" } %></div>
+    <%= field f, :max_travel_time, "Maximum travel time (minutes)", type: :number, required: true %>
+    <div class="field full"><label>Preferred regions <span>Required</span></label><%= f.text_field :preferred_regions, value: @profile.preferred_regions.join(", "), name: "candidate_profile[preferred_regions][]", placeholder: "e.g. Amsterdam, Utrecht" %><small>Separate regions with commas.</small></div>
+    <div class="field full"><label>Search status <span>Required</span></label><div class="choice-row"><%= f.collection_radio_buttons :search_status, CandidateProfile.search_statuses.keys, :to_s, ->(v) { v.titleize } do |b| %><label><%= b.radio_button %> <%= b.text %></label><% end %></div></div>
+  </div></section>
 
-  <%= f.simple_fields_for :work_experiences do |wf| %>
-    <%= render "sections/work_experience_fields", f: wf %>
-  <% end %>
-  <%= link_to_add_association "Add work experience", f, :work_experiences, class: "text-blue-600 underline text-sm" %>
+  <section class="form-card" data-controller="nested-form"><h2>Languages</h2><p class="section-note">Add the languages you can use professionally.</p><div data-nested-form-target="container"><%= f.fields_for :candidate_languages do |lf| %><div class="record-grid" data-nested-form-target="record"><%= lf.hidden_field :_destroy %><div class="field"><%= lf.label :language_id, "Language" %><%= lf.collection_select :language_id, Language.order(:name), :id, :name, include_blank: "Choose a language" %></div><%= field lf, :level, "Level", placeholder: "e.g. B2, fluent, native" %><button type="button" class="text-button" data-action="nested-form#remove">Remove language</button></div><% end %></div><template data-nested-form-target="template"><%= f.fields_for :candidate_languages, CandidateLanguage.new, child_index: "NEW_RECORD" do |lf| %><div class="record-grid" data-nested-form-target="record"><%= lf.hidden_field :_destroy %><div class="field"><%= lf.label :language_id, "Language" %><%= lf.collection_select :language_id, Language.order(:name), :id, :name, include_blank: "Choose a language" %></div><%= field lf, :level, "Level", placeholder: "e.g. B2, fluent, native" %><button type="button" class="text-button" data-action="nested-form#remove">Remove language</button></div><% end %></template><button type="button" class="text-button" data-action="nested-form#add">+ Add language</button></section>
 
-  <%= render "sections/skills", f: f, profile: @profile %>
-  <%= render "sections/availability", f: f %>
-  <%= render "sections/additional_info", f: f %>
+  <section class="form-card"><h2>Employment & compensation</h2><div class="field-grid"><div class="field full"><label>Desired employment type <span>Required</span></label><div class="choice-row"><%= f.collection_check_boxes :employment_types, CandidateProfile.employment_type_options, :last, :first do |b| %><label><%= b.check_box data: { conditional_fields_target: "employmentType", action: "change->conditional-fields#toggleEmployment" } %> <%= b.text %></label><% end %></div></div>
+    <div class="field hidden" data-conditional-fields-target="salaryField"><%= f.label :desired_gross_salary, "Desired gross salary" %><%= f.number_field :desired_gross_salary, min: 0, step: 1 %></div>
+    <div class="field hidden" data-conditional-fields-target="percentageField"><%= f.label :desired_percentage, "Desired percentage" %><%= f.number_field :desired_percentage, min: 0, max: 100, step: 0.1 %></div>
+    <%= field f, :years_experience, "Years of dental experience", type: :number, required: true %>
+    <div class="field hidden" data-conditional-fields-target="revenueSection"><%= f.label :average_daily_revenue, "Average daily revenue" %><%= f.number_field :average_daily_revenue, min: 0 %></div>
+    <div class="field-grid full hidden" data-conditional-fields-target="bigSection"><div class="field"><%= f.label :big_status, "BIG registration" %><%= f.select :big_status, CandidateProfile.big_statuses.keys.map { |v| [v.humanize, v] }, include_blank: "Choose status" %></div><%= field f, :big_number, "BIG number" %></div>
+  </div></section>
 
-  <div class="mt-4">
-    <%= check_box_tag :consent, "1", @profile.consent_given_at.present? %>
-    <%= label_tag :consent, "I agree that my CV and profile information may be processed to create and improve my candidate profile." %>
-  </div>
+  <section class="form-card" data-controller="nested-form"><h2>Education</h2><p class="section-note">Add each relevant course or degree.</p><div data-nested-form-target="container"><%= f.fields_for :educations do |ef| %><div class="record-grid" data-nested-form-target="record"><%= ef.hidden_field :_destroy %><%= field ef, :course, "Study / course", required: true %><%= field ef, :institution, "Institution" %><%= field ef, :city_country, "City & country" %><div class="field"><%= ef.label :level %><%= ef.select :level, Education.levels.keys.map { |v| [v.upcase, v] }, include_blank: "Select level" %></div><%= field ef, :start_date, "Start date", type: :date %><%= field ef, :end_date, "End date", type: :date %><button type="button" class="text-button" data-action="nested-form#remove">Remove education</button></div><% end %></div><template data-nested-form-target="template"><%= f.fields_for :educations, Education.new, child_index: "NEW_RECORD" do |ef| %><div class="record-grid" data-nested-form-target="record"><%= ef.hidden_field :_destroy %><%= field ef, :course, "Study / course", required: true %><%= field ef, :institution, "Institution" %><%= field ef, :city_country, "City & country" %><div class="field"><%= ef.label :level %><%= ef.select :level, Education.levels.keys.map { |v| [v.upcase, v] }, include_blank: "Select level" %></div><%= field ef, :start_date, "Start date", type: :date %><%= field ef, :end_date, "End date", type: :date %><button type="button" class="text-button" data-action="nested-form#remove">Remove education</button></div><% end %></template><button type="button" class="text-button" data-action="nested-form#add">+ Add education</button></section>
 
-  <%= f.submit "Save profile", class: "bg-blue-600 text-white px-6 py-3 rounded mt-6" %>
+  <section class="form-card" data-controller="nested-form"><h2>Work experience</h2><div data-nested-form-target="container"><%= f.fields_for :work_experiences do |wf| %><div class="record-grid" data-nested-form-target="record"><%= wf.hidden_field :_destroy %><%= field wf, :job_title, "Job title", required: true %><%= field wf, :company_name, "Company", required: true %><div class="field full"><%= wf.label :responsibilities %><%= wf.text_area :responsibilities, rows: 3 %></div><%= field wf, :start_date, "Start date", type: :date %><%= field wf, :end_date, "End date", type: :date %><label class="check"><%= wf.check_box :current_job %> This is my current role</label><button type="button" class="text-button" data-action="nested-form#remove">Remove work experience</button></div><% end %></div><template data-nested-form-target="template"><%= f.fields_for :work_experiences, WorkExperience.new, child_index: "NEW_RECORD" do |wf| %><div class="record-grid" data-nested-form-target="record"><%= wf.hidden_field :_destroy %><%= field wf, :job_title, "Job title", required: true %><%= field wf, :company_name, "Company", required: true %><div class="field full"><%= wf.label :responsibilities %><%= wf.text_area :responsibilities, rows: 3 %></div><%= field wf, :start_date, "Start date", type: :date %><%= field wf, :end_date, "End date", type: :date %><label class="check"><%= wf.check_box :current_job %> This is my current role</label><button type="button" class="text-button" data-action="nested-form#remove">Remove work experience</button></div><% end %></template><button type="button" class="text-button" data-action="nested-form#add">+ Add work experience</button></section>
+
+  <section class="form-card"><h2>Skills</h2><p class="section-note">Choose skills relevant to your function.</p><div class="skills"><% Skill.order(:function_group, :name).each do |skill| %><label class="skill-option" data-conditional-fields-target="skill" data-skill-group="<%= skill.function_group %>"><%= check_box_tag "candidate_profile[candidate_skill_ids][]", skill.id, @profile.skill_ids.include?(skill.id) %><%= skill.name %></label><% end %></div></section>
+
+  <section class="form-card"><h2>Availability</h2><div class="field-grid"><div class="field full"><label>Available working days <span>Required</span></label><div class="choice-row"><%= f.collection_check_boxes :available_days, CandidateProfile::WORKING_DAYS, :to_s, ->(v) { v.titleize } do |b| %><label><%= b.check_box %> <%= b.text %></label><% end %></div></div><%= field f, :available_from, "Available from", type: :date, required: true %><%= field f, :notice_period, "Notice period" %></div></section>
+  <section class="form-card"><h2>Additional information</h2><div class="field-grid"><div class="field full"><%= f.label :professional_summary, "Professional summary" %><%= f.text_area :professional_summary, rows: 4 %></div><div class="field full"><%= f.label :motivation, "Motivation for an employer" %><%= f.text_area :motivation, rows: 4 %></div><div class="field full"><%= f.label :reason_for_looking, "Reason for looking" %><%= f.text_area :reason_for_looking, rows: 3 %></div></div></section>
+  <label class="consent"><%= check_box_tag :consent, "1", @profile.consent_given_at.present? %><span>I agree that my CV and profile information may be processed to create and improve my candidate profile.</span></label>
+  <%= f.submit "Save my candidate profile", class: "button submit-button" %>
 <% end %>

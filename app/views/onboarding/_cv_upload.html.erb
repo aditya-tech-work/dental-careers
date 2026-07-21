@@ -1,7 +1,7 @@
-<%= # app/views/onboarding/_cv_upload.html.erb %>
 <div id="upload_panel">
-  <h1 class="text-2xl font-semibold mb-2">Upload your CV</h1>
-  <p class="text-gray-600 mb-6">
+  <div class="eyebrow">A faster way to apply</div>
+  <h1>Let your CV do the first draft.</h1>
+  <p class="lead">
     We will automatically fill in as much of your candidate profile as possible.
     You can review and edit everything before saving.
   </p>
@@ -11,15 +11,14 @@
   <%= form_with url: upload_cv_onboarding_path, method: :patch,
                 data: { controller: "cv-dropzone", turbo_stream: true } do |f| %>
     <div data-cv-dropzone-target="dropzone"
-         class="border-2 border-dashed rounded-lg p-10 text-center cursor-pointer hover:border-blue-400"
+         class="dropzone"
          data-action="dragover->cv-dropzone#over dragleave->cv-dropzone#leave drop->cv-dropzone#drop click->cv-dropzone#click">
-      <p class="text-gray-500">Drag and drop your CV here, or click to browse</p>
-      <p class="text-xs text-gray-400 mt-2">PDF, DOC, or DOCX — max 25MB</p>
+      <div class="upload-icon">↑</div><p><strong>Drop your CV here</strong> or click to browse</p>
+      <p class="hint">PDF, DOC, or DOCX · maximum 25 MB</p>
       <%= f.file_field :cv_file, name: "cv_file", accept: ".pdf,.doc,.docx",
             class: "hidden", data: { cv_dropzone_target: "input", action: "change->cv-dropzone#submit" } %>
     </div>
   <% end %>
 
-  <%= button_to "Continue manually", skip_parsing_onboarding_path, method: :patch,
-        class: "mt-4 text-sm text-gray-500 underline" %>
+  <%= button_to "Continue without a CV", skip_parsing_onboarding_path, method: :patch, class: "text-button" %>
 </div>

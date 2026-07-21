@@ -1,12 +1,11 @@
-# app/helpers/onboarding_helper.rb
 module OnboardingHelper
-  def field_status_badge(record, field)
-    return "" unless record.respond_to?(:source)
+  def field(form, attribute, label, type: :text, required: false, **options)
+    input_method = { tel: :telephone_field }.fetch(type, "#{type}_field".to_sym)
 
-    if record.source_cv_extracted? && record[field].present?
-      content_tag(:span, "Extracted from CV — please check", class: "text-xs text-amber-600 ml-2")
-    elsif record[field].blank?
-      content_tag(:span, "Missing", class: "text-xs text-red-500 ml-2")
+    content_tag(:div, class: "field") do
+      concat form.label(attribute, label)
+      concat content_tag(:span, "Required") if required
+      concat form.public_send(input_method, attribute, **options)
     end
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_21_095527) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_21_110100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -73,23 +73,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_21_095527) do
     t.decimal "average_daily_revenue"
     t.string "big_number"
     t.integer "big_status"
-    t.string "city", null: false
+    t.string "city"
     t.datetime "consent_given_at"
     t.string "country"
     t.datetime "created_at", null: false
     t.decimal "desired_gross_salary"
     t.string "desired_job_function"
     t.decimal "desired_percentage"
-    t.string "email", null: false
+    t.string "email"
     t.string "employment_types", default: [], array: true
-    t.string "first_name", null: false
+    t.string "first_name"
     t.text "internal_notes"
-    t.string "last_name", null: false
+    t.string "last_name"
     t.integer "max_travel_time"
     t.text "motivation"
     t.string "notice_period"
     t.integer "onboarding_step", default: 0, null: false
-    t.string "phone", null: false
+    t.string "phone"
     t.string "preferred_regions", default: [], array: true
     t.text "professional_summary"
     t.text "reason_for_looking"

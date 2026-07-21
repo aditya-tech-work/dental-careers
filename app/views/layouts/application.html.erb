@@ -20,11 +20,14 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "progress", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <% flash.each do |type, message| %><div class="<%= type %>"><%= message %></div><% end %>
+    <% if user_signed_in? %><div class="account-nav"><span><%= current_user.email %></span><%= button_to "Log out", destroy_user_session_path, method: :delete, class: "text-button" %></div><% end %>
+    <main>
       <%= yield %>
     </main>
   </body>

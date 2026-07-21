@@ -1,24 +1,23 @@
-<%= # app/views/onboarding/_processing.html.erb %>
 <div id="upload_panel"
-     <% if document.processing? || document.pending? %>
+     <% if document&.processing? || document&.pending? %>
        data-controller="poll" data-poll-url-value="<%= onboarding_path(format: :turbo_stream) %>" data-poll-interval-value="2000"
      <% end %>>
-  <% case document.parsing_status.to_sym %>
+  <% case document&.parsing_status&.to_sym %>
   <% when :pending, :processing %>
-    <div class="text-center py-10">
-      <div class="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
-      <p class="text-gray-600">Analyzing your CV…</p>
+    <div class="processing">
+      <div class="spinner"></div><h2>Reading your CV</h2>
+      <p>We’re preparing a profile you can review and edit.</p>
     </div>
   <% when :completed %>
-    <div class="text-center py-10">
-      <p class="text-green-600 font-medium mb-4">CV analyzed! Redirecting to your profile…</p>
-      <%= button_to "Review profile now", skip_parsing_onboarding_path, method: :patch, class: "underline text-blue-600" %>
+    <div class="processing"><h2>Your profile is ready</h2>
+      <p>We filled in what we could find. Please check every detail.</p>
+      <%= button_to "Review my profile", skip_parsing_onboarding_path, method: :patch, class: "button" %>
     </div>
   <% when :failed %>
-    <div class="text-center py-10">
-      <p class="text-red-600 mb-4">We couldn't automatically read your CV. No problem — you can fill in your profile manually.</p>
+    <div class="processing"><h2>Let’s complete it manually</h2>
+      <p>We couldn't read this CV, but you can still create a great profile.</p>
       <%= button_to "Continue manually", skip_parsing_onboarding_path, method: :patch,
-            class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+            class: "button" %>
     </div>
   <% end %>
 </div>

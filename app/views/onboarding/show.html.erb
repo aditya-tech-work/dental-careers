@@ -1,7 +1,13 @@
-<%= # app/views/onboarding/show.html.erb %>
-
-<div class="max-w-2xl mx-auto py-10">
-  <% if @profile.cv_upload? %>
+<div class="onboarding-shell">
+  <div class="brand"><span class="brand-mark">✦</span> Dental Careers</div>
+  <div class="progress">
+    <%= link_to "1. CV upload", show_cv_upload_onboarding_path, data: { turbo_method: :patch }, class: ("active" if @profile.cv_upload?) %>
+    <i></i>
+    <%= link_to "2. Your profile", review_profile_onboarding_path, data: { turbo_method: :patch }, class: ("active" unless @profile.cv_upload?) %>
+  </div>
+  <% if @profile.completed? %>
+    <%= render "onboarding/completed" %>
+  <% elsif @profile.cv_upload? %>
     <%= render "onboarding/cv_upload" %>
   <% else %>
     <%= render "onboarding/profile_form" %>

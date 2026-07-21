@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+  }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -21,11 +23,13 @@ Rails.application.routes.draw do
     member do
       patch :upload_cv
       patch :complete_profile
-      post :skip_parsing
+      patch :skip_parsing
+      patch :show_cv_upload
+      patch :review_profile
     end
   end
 
-  resource :candidate_document, only: [] do
+  resources :candidate_documents, only: [] do
     member { get :download }
   end
    
