@@ -28,6 +28,8 @@ class CandidateProfile < ApplicationRecord
 
   BIG_REQUIRED_FUNCTIONS = %w[general_dentist dental_hygienist specialist].freeze
 
+  WORKING_DAYS = %w[monday tuesday wednesday thursday friday saturday sunday].freeze
+
   validates :first_name, :last_name, :city, :years_experience, presence: true
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :phone, presence: true
@@ -41,6 +43,7 @@ class CandidateProfile < ApplicationRecord
   validate :salary_or_percentage_required_when_relevant
   validate :preferred_regions_present, on: :complete_profile
   validate :working_days_present, on: :complete_profile
+  validate :available_days_present, on: :complete_profile
 
   # in CandidateProfile, alongside existing constants
   def self.job_function_options
@@ -87,5 +90,9 @@ class CandidateProfile < ApplicationRecord
   def working_days_present
     # availability is on a separate concern below if you split it out later;
     # kept here if you added available_days as a column
+  end
+
+  def available_days_present
+    errors.add(:available_days, "must have at least one") if Array(available_days).empty?
   end
 end
