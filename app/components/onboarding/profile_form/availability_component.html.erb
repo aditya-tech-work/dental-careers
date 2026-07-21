@@ -9,7 +9,7 @@
         <% end %>
       </div>
     </div>
-    <%= field form, :available_from, "Available from", type: :date, required: true %>
-    <%= field form, :notice_period, "Notice period" %>
+    <%= render FormFieldComponent.new(form: form, attribute: :available_from, label: "Available from", type: :date, required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :notice_period, label: "Notice period") %>
   </div>
 </section>

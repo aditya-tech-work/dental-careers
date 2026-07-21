@@ -1,0 +1,13 @@
+<div class="record-grid" data-nested-form-target="record">
+  <%= form.hidden_field :_destroy %>
+  <%= render FormFieldComponent.new(form: form, attribute: :course, label: "Study / course", required: true) %>
+  <%= render FormFieldComponent.new(form: form, attribute: :institution, label: "Institution") %>
+  <%= render FormFieldComponent.new(form: form, attribute: :city_country, label: "City & country") %>
+  <div class="field">
+    <%= form.label :level %>
+    <%= form.select :level, level_options, include_blank: "Select level" %>
+  </div>
+  <%= render FormFieldComponent.new(form: form, attribute: :start_date, label: "Start date", type: :date) %>
+  <%= render FormFieldComponent.new(form: form, attribute: :end_date, label: "End date", type: :date) %>
+  <button type="button" class="text-button" data-action="nested-form#remove">Remove education</button>
+</div>

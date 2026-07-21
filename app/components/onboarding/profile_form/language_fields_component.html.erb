@@ -2,8 +2,8 @@
   <%= form.hidden_field :_destroy %>
   <div class="field">
     <%= form.label :language_id, "Language" %>
-    <%= form.collection_select :language_id, Language.order(:name), :id, :name, include_blank: "Choose a language" %>
+    <%= form.collection_select :language_id, languages, :id, :name, include_blank: "Choose a language" %>
   </div>
-  <%= field form, :level, "Level", placeholder: "e.g. B2, fluent, native" %>
+  <%= render FormFieldComponent.new(form: form, attribute: :level, label: "Level", placeholder: "e.g. B2, fluent, native") %>
   <button type="button" class="text-button" data-action="nested-form#remove">Remove language</button>
 </div>

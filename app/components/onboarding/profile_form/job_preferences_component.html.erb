@@ -13,11 +13,11 @@
                      action: "change->conditional-fields#toggleFunction"
                    } %>
     </div>
-    <%= field form, :max_travel_time, "Maximum travel time (minutes)", type: :number, required: true %>
+    <%= render FormFieldComponent.new(form: form, attribute: :max_travel_time, label: "Maximum travel time (minutes)", type: :number, required: true) %>
     <div class="field full">
       <label>Preferred regions <span>*</span></label>
       <%= form.text_field :preferred_regions,
-                       value: form.object.preferred_regions.join(", "),
+                       value: preferred_regions_value,
                        name: "candidate_profile[preferred_regions][]",
                        placeholder: "e.g. Amsterdam, Utrecht" %>
       <small>Separate regions with commas.</small>

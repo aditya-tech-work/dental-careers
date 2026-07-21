@@ -1,0 +1,30 @@
+<%= form_with model: profile, url: complete_profile_onboarding_path, method: :patch, class: "profile-form", data: { controller: "conditional-fields" } do |form| %>
+  <% if profile.errors.any? %>
+    <div class="form-errors">
+      <strong>Please review the highlighted fields.</strong>
+      <br>
+      <%= profile.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="form-intro">
+    <div class="eyebrow">Review & complete</div>
+    <h1>Make your profile stand out.</h1>
+    <p class="lead">
+      Fields marked with <em>*</em> need your attention.
+      <br>
+      You can edit everything extracted from your CV.
+    </p>
+  </div>
+
+  <%= render Onboarding::ProfileForm::PersonalDetailsComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::JobPreferencesComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::LanguagesComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::EmploymentComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::EducationsComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::WorkExperiencesComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::SkillsComponent.new(profile: profile) %>
+  <%= render Onboarding::ProfileForm::AvailabilityComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::AdditionalInformationComponent.new(form: form) %>
+  <%= render Onboarding::ProfileForm::ConsentAndSubmitComponent.new(form: form, profile: profile) %>
+<% end %>

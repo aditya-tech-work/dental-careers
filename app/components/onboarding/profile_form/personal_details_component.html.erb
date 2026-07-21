@@ -1,0 +1,11 @@
+<section class="form-card">
+  <h2>Personal details</h2>
+  <div class="field-grid">
+    <%= render FormFieldComponent.new(form: form, attribute: :first_name, label: "First name", required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :last_name, label: "Last name", required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :email, label: "Email address", type: :email, required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :phone, label: "Phone number", type: :tel, required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :city, label: "City / residence", required: true) %>
+    <%= render FormFieldComponent.new(form: form, attribute: :country, label: "Country") %>
+  </div>
+</section>

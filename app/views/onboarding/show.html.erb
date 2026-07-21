@@ -10,6 +10,6 @@
   <% elsif @profile.cv_upload? %>
     <%= render "onboarding/cv_upload" %>
   <% else %>
-    <%= render "onboarding/profile_form" %>
+    <%= render Onboarding::ProfileFormComponent.new(profile: @profile) %>
   <% end %>
 </div>

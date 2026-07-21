@@ -3,12 +3,12 @@
   <p class="section-note">Add each relevant course or degree.</p>
   <div data-nested-form-target="container">
     <%= form.fields_for :educations do |ef| %>
-      <%= render "onboarding/profile_form/education_fields", form: ef %>
+      <%= render Onboarding::ProfileForm::EducationFieldsComponent.new(form: ef) %>
     <% end %>
   </div>
   <template data-nested-form-target="template">
     <%= form.fields_for :educations, Education.new, child_index: "NEW_RECORD" do |ef| %>
-      <%= render "onboarding/profile_form/education_fields", form: ef %>
+      <%= render Onboarding::ProfileForm::EducationFieldsComponent.new(form: ef) %>
     <% end %>
   </template>
   <button type="button" class="text-button" data-action="nested-form#add">+ Add education</button>

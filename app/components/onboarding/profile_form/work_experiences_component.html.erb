@@ -2,12 +2,12 @@
   <h2>Work experience</h2>
   <div data-nested-form-target="container">
     <%= form.fields_for :work_experiences do |wf| %>
-      <%= render "onboarding/profile_form/work_experience_fields", form: wf %>
+      <%= render Onboarding::ProfileForm::WorkExperienceFieldsComponent.new(form: wf) %>
     <% end %>
   </div>
   <template data-nested-form-target="template">
     <%= form.fields_for :work_experiences, WorkExperience.new, child_index: "NEW_RECORD" do |wf| %>
-      <%= render "onboarding/profile_form/work_experience_fields", form: wf %>
+      <%= render Onboarding::ProfileForm::WorkExperienceFieldsComponent.new(form: wf) %>
     <% end %>
   </template>
   <button type="button" class="text-button" data-action="nested-form#add">+ Add work experience</button>
