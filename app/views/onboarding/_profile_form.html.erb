@@ -1,0 +1,29 @@
+<%= # app/views/onboarding/_profile_form.html.erb %>
+<%= simple_form_for @profile, url: complete_profile_onboarding_path, method: :patch,
+      html: { data: { controller: "conditional-fields" } } do |f| %>
+
+  <%= render "sections/personal_details", f: f %>
+  <%= render "sections/job_preferences", f: f %>
+  <%= render "sections/employment", f: f %>
+
+  <%= f.simple_fields_for :educations do |ef| %>
+    <%= render "sections/education_fields", f: ef %>
+  <% end %>
+  <%= link_to_add_association "Add education", f, :educations, class: "text-blue-600 underline text-sm" %>
+
+  <%= f.simple_fields_for :work_experiences do |wf| %>
+    <%= render "sections/work_experience_fields", f: wf %>
+  <% end %>
+  <%= link_to_add_association "Add work experience", f, :work_experiences, class: "text-blue-600 underline text-sm" %>
+
+  <%= render "sections/skills", f: f, profile: @profile %>
+  <%= render "sections/availability", f: f %>
+  <%= render "sections/additional_info", f: f %>
+
+  <div class="mt-4">
+    <%= check_box_tag :consent, "1", @profile.consent_given_at.present? %>
+    <%= label_tag :consent, "I agree that my CV and profile information may be processed to create and improve my candidate profile." %>
+  </div>
+
+  <%= f.submit "Save profile", class: "bg-blue-600 text-white px-6 py-3 rounded mt-6" %>
+<% end %>
