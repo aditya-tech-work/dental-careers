@@ -1,0 +1,9 @@
+<%= # app/views/onboarding/show.html.erb %>
+
+<div class="max-w-2xl mx-auto py-10">
+  <% if @profile.cv_upload? %>
+    <%= render "onboarding/cv_upload" %>
+  <% else %>
+    <%= render "onboarding/profile_form" %>
+  <% end %>
+</div>
