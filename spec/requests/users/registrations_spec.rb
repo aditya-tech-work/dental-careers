@@ -1,12 +1,22 @@
 require "rails_helper"
 
 RSpec.describe "Registration", type: :request do
-  it "creates an account and redirects to onboarding" do
+  it "creates a candidate account and redirects to onboarding" do
     expect {
-      post user_registration_path, params: { user: { email: "new-candidate@example.com", password: "password123", password_confirmation: "password123" } }
+      post user_registration_path, params: {
+        user: {
+          email: "new-candidate@example.com",
+          password: "password123",
+          password_confirmation: "password123",
+          role: "admin"
+        }
+      }
     }.to change(User, :count).by(1)
+
+    user = User.find_by!(email: "new-candidate@example.com")
     expect(response).to redirect_to(onboarding_path)
-    expect(User.last.candidate_profile).to be_persisted
+    expect(user).to be_candidate
+    expect(user.candidate_profile).to be_persisted
   end
 
   it "renders the signup form" do
