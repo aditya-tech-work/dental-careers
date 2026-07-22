@@ -50,9 +50,28 @@ RSpec.describe "Candidate onboarding", type: :request do
   it "allows a candidate to continue manually" do
     patch skip_parsing_onboarding_path
     expect(response).to redirect_to(onboarding_path)
+    expect(response).to have_http_status(:see_other)
     expect(profile.reload).to be_profile_review
+
+    follow_redirect!
+    expect(response.media_type).to eq(Mime[:html])
+    expect(response.body).to include("Make your profile stand out")
   end
 
+  it "returns parsing status as a turbo stream without hijacking the HTML show page" do
+    create(:candidate_document, candidate_profile: profile, parsing_status: :completed)
+
+    get parsing_status_onboarding_path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    expect(response.media_type).to eq(Mime[:turbo_stream])
+    expect(response.body).to include("<turbo-stream")
+    expect(response.body).to include("upload_panel")
+    expect(response.body).to include("Review my profile")
+
+    get onboarding_path, headers: { "Accept" => "text/vnd.turbo-stream.html, text/html" }
+    expect(response.media_type).to eq(Mime[:html])
+    expect(response.body).to include("Drop your CV here")
+    expect(response.body).not_to include("<turbo-stream")
+  end
   it "allows a candidate to switch between the CV and profile steps" do
     patch review_profile_onboarding_path
     expect(profile.reload).to be_profile_review
@@ -126,7 +145,9 @@ RSpec.describe "Candidate onboarding", type: :request do
     }.to have_enqueued_mail(CandidateProfileMailer, :submitted_notification)
 
     expect(response).to redirect_to(onboarding_path)
+    expect(response).to have_http_status(:see_other)
     follow_redirect!
+    expect(response.media_type).to eq(Mime[:html])
     expect(response.body).to include("You’re all set")
 
     profile.reload

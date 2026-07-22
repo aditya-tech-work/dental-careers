@@ -21,6 +21,7 @@ Rails.application.routes.draw do
 
   resource :onboarding, only: [ :show ], controller: "onboarding" do
     member do
+      get :parsing_status
       patch :upload_cv
       patch :complete_profile
       patch :skip_parsing

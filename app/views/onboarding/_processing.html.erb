@@ -1,6 +1,6 @@
 <div id="upload_panel"
      <% if document&.processing? || document&.pending? %>
-       data-controller="poll" data-poll-url-value="<%= onboarding_path(format: :turbo_stream) %>" data-poll-interval-value="2000"
+       data-controller="poll" data-poll-url-value="<%= parsing_status_onboarding_path %>" data-poll-interval-value="2000"
      <% end %>>
   <% case document&.parsing_status&.to_sym %>
   <% when :pending, :processing %>

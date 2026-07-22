@@ -4,16 +4,19 @@ class OnboardingController < ApplicationController
   before_action :set_profile
 
   def show
-    @profile.educations.build if @profile.educations.empty?
-    @profile.work_experiences.build if @profile.work_experiences.empty?
-    @profile.candidate_languages.build if @profile.candidate_languages.empty?
-    respond_to do |format|
-      format.html
-      format.turbo_stream do
-        document = @profile.candidate_documents.order(created_at: :desc).first
-        render turbo_stream: turbo_stream.replace("upload_panel", partial: "onboarding/processing", locals: { document: document })
-      end
-    end
+    prepare_nested_builds
+  end
+
+  # Polled while a CV is pending/processing. Kept separate from #show so Turbo
+  # redirects after PATCH never accidentally receive a turbo-stream response
+  # for the full onboarding page.
+  def parsing_status
+    document = @profile.candidate_documents.order(created_at: :desc).first
+    render turbo_stream: turbo_stream.replace(
+      "upload_panel",
+      partial: "onboarding/processing",
+      locals: { document: document }
+    )
   end
 
   def upload_cv
@@ -35,7 +38,7 @@ class OnboardingController < ApplicationController
     )
 
     ParseCandidateCvJob.perform_later(document.id)
-    @profile.update!(onboarding_step: :cv_upload) # stays here until parsing resolves
+    @profile.update!(onboarding_step: :cv_upload)
 
     render turbo_stream: turbo_stream.replace(
       "upload_panel",
@@ -43,20 +46,19 @@ class OnboardingController < ApplicationController
     )
   end
 
-  # Candidate clicks "Continue manually" — either CV failed, or they don't want to wait
   def skip_parsing
     @profile.update!(onboarding_step: :profile_review)
-    redirect_to onboarding_path
+    redirect_to onboarding_path, status: :see_other
   end
 
   def show_cv_upload
     @profile.update!(onboarding_step: :cv_upload)
-    redirect_to onboarding_path
+    redirect_to onboarding_path, status: :see_other
   end
 
   def review_profile
     @profile.update!(onboarding_step: :profile_review)
-    redirect_to onboarding_path
+    redirect_to onboarding_path, status: :see_other
   end
 
   def complete_profile
@@ -69,9 +71,10 @@ class OnboardingController < ApplicationController
     if @profile.save(context: :complete_profile)
       @profile.update!(onboarding_step: :completed)
       CandidateProfileMailer.submitted_notification(@profile).deliver_later
-      redirect_to onboarding_path, notice: "Profile saved successfully."
+      redirect_to onboarding_path, notice: "Profile saved successfully.", status: :see_other
     else
       @profile.update_column(:onboarding_step, CandidateProfile.onboarding_steps[:profile_review])
+      prepare_nested_builds
       render :show, status: :unprocessable_entity
     end
   end
@@ -84,6 +87,12 @@ class OnboardingController < ApplicationController
 
   def set_profile
     @profile = current_user.candidate_profile
+  end
+
+  def prepare_nested_builds
+    @profile.educations.build if @profile.educations.empty?
+    @profile.work_experiences.build if @profile.work_experiences.empty?
+    @profile.candidate_languages.build if @profile.candidate_languages.empty?
   end
 
   def profile_params
