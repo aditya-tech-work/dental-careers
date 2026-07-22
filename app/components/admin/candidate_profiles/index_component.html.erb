@@ -1,0 +1,46 @@
+<div class="admin-shell">
+  <div class="brand"><span class="brand-mark">✦</span> Dental Careers</div>
+
+  <div class="admin-panel">
+    <header class="admin-header">
+      <div>
+        <div class="eyebrow">Recruitment</div>
+        <h1>Completed candidate profiles</h1>
+        <p class="lead admin-lead">
+          Review submitted profiles and download CVs for matching.
+        </p>
+      </div>
+      <div class="admin-count" aria-label="<%= profiles.size %> candidates">
+        <strong><%= profiles.size %></strong>
+        <span><%= "candidate".pluralize(profiles.size) %></span>
+      </div>
+    </header>
+
+    <% if profiles.any? %>
+      <div class="admin-list" role="list">
+        <% profiles.each do |profile| %>
+          <%= link_to admin_candidate_profile_path(profile), class: "admin-row", role: "listitem" do %>
+            <div class="admin-avatar" aria-hidden="true"><%= initials(profile) %></div>
+            <div class="admin-row-main">
+              <div class="admin-row-title"><%= full_name(profile) %></div>
+              <div class="admin-row-meta">
+                <span><%= job_function(profile) %></span>
+                <span class="admin-dot" aria-hidden="true"></span>
+                <span><%= location(profile) %></span>
+              </div>
+            </div>
+            <div class="admin-row-side">
+              <span class="admin-availability"><%= available_from(profile) %></span>
+              <span class="admin-row-action">View profile</span>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="admin-empty">
+        <p class="lead">No completed profiles yet.</p>
+        <p class="section-note">Submitted candidate profiles will appear here for review.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -5,11 +5,15 @@ module Admin
 
     def index
       authorize CandidateProfile
-      @profiles = CandidateProfile.completed.order(created_at: :desc)
+      @profiles = CandidateProfile.completed
+                                  .includes(:skills, :work_experiences)
+                                  .order(created_at: :desc)
     end
 
     def show
-      @profile = CandidateProfile.find(params[:id])
+      @profile = CandidateProfile
+                   .includes(:skills, :educations, :work_experiences, candidate_languages: :language, candidate_documents: { file_attachment: :blob })
+                   .find(params[:id])
       authorize @profile
     end
 

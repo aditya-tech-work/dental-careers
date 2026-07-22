@@ -1,0 +1,128 @@
+<div class="admin-shell">
+  <div class="brand"><span class="brand-mark">✦</span> Dental Careers</div>
+
+  <div class="admin-panel">
+    <%= link_to "← All candidates", admin_candidate_profiles_path, class: "admin-back" %>
+
+    <header class="admin-header admin-header-show">
+      <div>
+        <div class="eyebrow">Candidate profile</div>
+        <h1><%= full_name %></h1>
+        <p class="lead admin-lead">
+          <%= profile.desired_job_function&.humanize || "Function not set" %>
+          <span class="admin-dot" aria-hidden="true"></span>
+          <%= location %>
+        </p>
+        <div class="admin-tags">
+          <% if profile.search_status.present? %>
+            <span class="admin-tag"><%= profile.search_status.humanize %> search</span>
+          <% end %>
+          <% Array(profile.employment_types).each do |employment_type| %>
+            <span class="admin-tag"><%= employment_type.humanize %></span>
+          <% end %>
+        </div>
+      </div>
+      <% if cv_available? %>
+        <%= link_to "Download CV", download_candidate_document_path(document), class: "button" %>
+      <% end %>
+    </header>
+
+    <dl class="admin-summary">
+      <div>
+        <dt>Email</dt>
+        <dd><%= profile.email.presence || "—" %></dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd><%= profile.phone.presence || "—" %></dd>
+      </div>
+      <div>
+        <dt>Available from</dt>
+        <dd><%= profile.available_from&.to_fs(:long) || "—" %></dd>
+      </div>
+      <div>
+        <dt>Experience</dt>
+        <dd><%= profile.years_experience.present? ? "#{profile.years_experience} years" : "—" %></dd>
+      </div>
+    </dl>
+
+    <section class="admin-section">
+      <h2>Work experience</h2>
+      <% if profile.work_experiences.any? %>
+        <ul class="admin-stack">
+          <% profile.work_experiences.each do |experience| %>
+            <li>
+              <strong><%= experience.job_title %></strong>
+              <span><%= experience.company_name %></span>
+              <% if experience.responsibilities.present? %>
+                <p><%= experience.responsibilities %></p>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="section-note">No work experience listed.</p>
+      <% end %>
+    </section>
+
+    <section class="admin-section">
+      <h2>Education</h2>
+      <% if profile.educations.any? %>
+        <ul class="admin-stack">
+          <% profile.educations.each do |education| %>
+            <li>
+              <strong><%= education.course %></strong>
+              <span><%= [ education.institution, education.city_country ].compact_blank.join(" · ").presence || "Institution not set" %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="section-note">No education listed.</p>
+      <% end %>
+    </section>
+
+    <section class="admin-section">
+      <h2>Languages</h2>
+      <% if language_labels.any? %>
+        <div class="admin-tags">
+          <% language_labels.each do |label| %>
+            <span class="admin-tag"><%= label %></span>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="section-note">No languages listed.</p>
+      <% end %>
+    </section>
+
+    <section class="admin-section">
+      <h2>Skills</h2>
+      <% if skill_names.any? %>
+        <div class="admin-tags">
+          <% skill_names.each do |name| %>
+            <span class="admin-tag"><%= name %></span>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="section-note">No skills selected.</p>
+      <% end %>
+    </section>
+
+    <% if profile.professional_summary.present? || profile.motivation.present? || profile.reason_for_looking.present? %>
+      <section class="admin-section">
+        <h2>Additional information</h2>
+        <% if profile.professional_summary.present? %>
+          <h3 class="admin-subhead">Professional summary</h3>
+          <p><%= profile.professional_summary %></p>
+        <% end %>
+        <% if profile.motivation.present? %>
+          <h3 class="admin-subhead">Motivation</h3>
+          <p><%= profile.motivation %></p>
+        <% end %>
+        <% if profile.reason_for_looking.present? %>
+          <h3 class="admin-subhead">Reason for looking</h3>
+          <p><%= profile.reason_for_looking %></p>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</div>
